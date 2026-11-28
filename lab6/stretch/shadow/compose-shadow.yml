@@ -1,0 +1,66 @@
+# ai-generated: ??% - TODO one line on how (this recipe is the course's; say what you changed)
+# Stretch 1, shadow traffic (RELEASE-SPEC.md R-29): nginx 1.30.5 mirrors live searches to svcdesk-canary and throws
+# its answers away. Not a compose file of its own - merge it into release/compose.yml by hand (the runner reads that
+# one file):
+#
+#   1. the service `shadow` below, under services:;
+#   2. the config `nginx` below, under configs:;
+#   3. in the `caddyfile` config, a third upstream and a third weight:
+#          reverse_proxy svcdesk-stable:8080 svcdesk-canary:8080 shadow:8080 {
+#              lb_policy weighted_round_robin 100 0 0
+#          }
+#   4. `shadow` in edge's depends_on.
+#
+# Caddy's weights then switch the shadow on and off through the admin API you already use (weights in the order
+# stable, canary, shadow):
+#   0 0 100    every user request goes through nginx to svcdesk-stable, and a copy of it to svcdesk-canary
+#   90 10 0    the canary step (no mirror)          100 0 0   rolled back          0 100 0   promoted
+# Caddy stays `edge`, so CADDY_ADMIN_URL=http://edge:2019 (R-13) and the skeleton's set_weights work unchanged:
+# set_weights 0 0 100.
+#
+# Tested on 30 September 2026 with the published images at 40 searches a second: behind a slow, an errors and a
+# hanging candidate, users saw only 2.0.0's answers, no failure beyond kb-index's own, and a p99 of about 0.22 s.
+services:
+  shadow:
+    image: nginx:1.30.5-alpine
+    configs:
+      - source: nginx
+        target: /etc/nginx/nginx.conf
+
+configs:
+  # Four things in this file are not decoration:
+  # - `$$`: Compose substitutes `$` in `content:`, so every nginx variable is written `$$name`.
+  # - `resolver` + `set $$canary ...`: deploy.sh recreates svcdesk-canary, and the new container has a new address.
+  #   A literal `proxy_pass http://svcdesk-canary:8080` is resolved once, when nginx starts, and would go on
+  #   mirroring to the old container; a variable makes nginx ask Docker's DNS (127.0.0.11) again.
+  # - `keepalive_timeout 0`: nginx finishes a request only when its mirror subrequest is done, and on a kept-alive
+  #   connection the next request waits for that. A slow or hanging candidate would then delay users' requests
+  #   past their 1 s; one connection per request keeps the mirror's wait off every user's path.
+  # - the short timeouts in /mirror: a held search is abandoned after 300 ms. The candidate still does its work and
+  #   observes it (a slow search is observed with its whole duration, whether or not anyone waits for it); the hang
+  #   is never observed either way.
+  nginx:
+    content: |
+      events {}
+      http {
+        access_log off;
+        resolver 127.0.0.11 valid=5s ipv6=off;
+        server {
+          listen 8080;
+          keepalive_timeout 0;
+          location / {
+            mirror /mirror;
+            mirror_request_body off;
+            set $$stable svcdesk-stable:8080;
+            proxy_pass http://$$stable;
+          }
+          location = /mirror {
+            internal;
+            set $$canary svcdesk-canary:8080;
+            proxy_pass http://$$canary$$request_uri;
+            proxy_connect_timeout 200ms;
+            proxy_send_timeout 200ms;
+            proxy_read_timeout 300ms;
+          }
+        }
+      }

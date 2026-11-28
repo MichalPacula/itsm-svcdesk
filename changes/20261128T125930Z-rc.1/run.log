@@ -1,0 +1,34 @@
+12:59:30 candidate itsmlab.local/lab6-candidate:80008520f2ef, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+12:59:30 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.99 under 0.25s (max burn 10); min_requests 150; interval 2s; timeout 170s; steps 10 50 % for 45 20 s
+12:59:30 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+12:59:30 gate: 5xx share <= 0.1, share over 0.25s <= 0.1, at least 5 bad to fail, 150 searches to pass; arrivals over 10s >= 0.25 of expected
+12:59:30 action [read-only] read Caddy's weights: 100 0
+12:59:30 action [read-only] read the flag from flagd: on
+12:59:30 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreate 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreated 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Starting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Started 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Waiting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Healthy 
+12:59:31 svcdesk-canary runs itsmlab.local/lab6-candidate:80008520f2ef
+12:59:36 action [read-only] read from Prometheus whether it has scraped the new canary: yes
+12:59:36 action [read-only] read the le="0.25" bucket of the stable track from Prometheus
+12:59:36 action [read-only] read the candidate's counters before step 1: 0 searches
+12:59:36 weights now 90 10
+12:59:36 action [closed-loop] set weights 90/10 (step 1)
+12:59:40 action [read-only] read the candidate's SLIs at weight 10 (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+12:59:42 action [read-only] read the candidate's SLIs at weight 10 (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+12:59:44 action [read-only] read the candidate's SLIs at weight 10 (step 1): 10 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+12:59:46 action [read-only] read the candidate's SLIs at weight 10 (step 1): 10 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+12:59:48 action [read-only] read the candidate's SLIs at weight 10 (step 1): 30 searches, 1 5xx (3.3 %), 0 over 0.25s (0.0 %)
+12:59:50 action [read-only] read the candidate's SLIs at weight 10 (step 1): 30 searches, 1 5xx (3.3 %), 0 over 0.25s (0.0 %)
+12:59:53 action [read-only] read the candidate's SLIs at weight 10 (step 1): 30 searches, 1 5xx (3.3 %), 0 over 0.25s (0.0 %)
+12:59:55 action [read-only] read the candidate's SLIs at weight 10 (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+12:59:57 action [read-only] read the candidate's SLIs at weight 10 (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+12:59:59 action [read-only] read the candidate's SLIs at weight 10 (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+12:59:59 ROLL BACK: no data: 10 candidate searches in 10s where about 40 were expected at weight 10 (step 1)
+12:59:59 weights now 100 0
+12:59:59 action [closed-loop] set weights 100/0 (roll back): no data: 10 candidate searches in 10s where about 40 were expected at weight 10 (step 1)
+12:59:59 record: /tmp/itsmlab6-n3yx7qfe/run-1-rc.1/record/CHANGE.md
+12:59:59 outcome: rolled-back - no data: 10 candidate searches in 10s where about 40 were expected at weight 10 (step 1) (29 s)

@@ -1,0 +1,63 @@
+13:06:42 candidate itsmlab.local/lab6-candidate:cd33c1520421, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy flag
+13:06:42 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.99 under 0.25s (max burn 10); min_requests 150; interval 2s; timeout 170s; steps 10 50 % for 45 20 s
+13:06:42 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+13:06:42 flag run: flag steps 10 50 % for 45 20 s
+13:06:42 gate: 5xx share <= 0.1, share over 0.25s <= 0.1, at least 5 bad to fail, 150 searches to pass; arrivals over 10s >= 0.25 of expected
+13:06:43 action [read-only] read Caddy's weights: 100 0
+13:06:43 flag svcdesk-2-1 on for 0 % of searches
+13:06:43 action [closed-loop] set the flag svcdesk-2-1 off for every search (dark)
+13:06:44 action [read-only] read the flag from flagd: off
+13:06:44 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreate 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreated 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Starting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Started 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Waiting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Healthy 
+13:06:45 svcdesk-canary runs itsmlab.local/lab6-candidate:cd33c1520421
+13:06:49 action [read-only] read from Prometheus whether it has scraped the new canary: yes
+13:06:49 action [read-only] read the le="0.25" bucket of the stable track from Prometheus
+13:06:49 weights now 0 100
+13:06:49 action [closed-loop] set weights 0/100 (the candidate serves every request with the flag off)
+13:06:49 action [read-only] read the candidate's counters before step 1: 0 searches
+13:06:49 flag svcdesk-2-1 on for 10 % of searches
+13:06:49 action [closed-loop] set the flag svcdesk-2-1 on for 10 % of searches (step 1)
+13:06:53 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:06:56 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:06:58 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 13 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:00 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 13 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:02 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 37 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:04 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 37 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:06 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 37 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:08 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 56 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:10 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 56 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:13 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 75 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:15 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 75 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:17 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 94 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:19 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 94 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:22 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 94 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:24 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 116 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:26 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 116 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:28 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 141 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:30 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 141 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:33 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 161 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:35 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 161 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:35 step 1 with the flag at 10 % passed with 161 searches, 0.0 % 5xx and 0.0 % over 0.25s
+13:07:35 action [read-only] read the candidate's counters before step 2: 176 searches
+13:07:35 flag svcdesk-2-1 on for 50 % of searches
+13:07:35 action [closed-loop] set the flag svcdesk-2-1 on for 50 % of searches (step 2)
+13:07:39 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:07:41 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:07:43 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 70 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:46 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 70 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:48 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 162 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:50 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 162 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:52 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 266 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:54 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 266 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:56 action [read-only] read the candidate's SLIs with the flag at 50 % (step 2): 266 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:07:56 step 2 with the flag at 50 % passed with 266 searches, 0.0 % 5xx and 0.0 % over 0.25s
+13:07:57 flag svcdesk-2-1 on for 100 % of searches
+13:07:57 action [closed-loop] set the flag svcdesk-2-1 on for every search (promote)
+13:07:58 action [read-only] read the flag from flagd: on
+13:07:58 record: /tmp/itsmlab6-n3yx7qfe/run-6-rc.2/record/CHANGE.md
+13:07:58 outcome: promoted - every step passed; the last: step 2 with the flag at 50 % passed with 266 searches, 0.0 % 5xx and 0.0 % over 0.25s (76 s)

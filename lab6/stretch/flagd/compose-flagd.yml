@@ -1,0 +1,41 @@
+# ai-generated: ??% - TODO one line on how (this recipe is the course's; say what you changed)
+# Stretch 2, a feature flag (RELEASE-SPEC.md R-31): flagd v0.17.0 serves the boolean flag svcdesk-2-1, and every
+# svcdesk-v2-seeded build asks it on each search through OFREP. Not a compose file of its own - merge it into
+# release/compose.yml by hand:
+#
+#   1. the service `flagd` below, under services:;
+#   2. the config `flags` below, under configs: (the flag starts ON for everyone - see below);
+#   3. in x-svcdesk's environment - so that BOTH svcdesk services get it and R-03 still holds:
+#          SVCDESK_V2_FLAGS_URL: http://flagd:8016
+#
+# In flag mode each search's histogram series carries feature_flag_variant="on" or "off", and each answer the
+# header X-Svcdesk-Feature. 2.0.0 never asks and always reports off. deploy.sh changes the flag at run time with
+# set_flag_percent (set-flag.sh next to this file): it copies a new flags.json into the container with
+# `docker compose cp`, and flagd notices the change within about a second - no restart, no bind mount.
+#
+# Why the flag starts on: the runner's four Core runs are canary runs (R-31), and a candidate whose flag is off
+# behaves exactly as 2.0.0 - every bad candidate would look honest, and your gate would promote all three. In a flag
+# run your script turns the flag off first, puts the candidate in place dark, then ramps it.
+services:
+  flagd:
+    image: ghcr.io/open-feature/flagd:v0.17.0
+    command: ["start", "--uri", "file:/etc/flagd/flags.json"]      # OFREP on 8016
+    configs:
+      - source: flags
+        target: /etc/flagd/flags.json
+
+configs:
+  # fractional: each evaluation is placed in a bucket by its targetingKey, which svcdesk-v2-seeded draws at random
+  # per search - so ["on", 10] turns the flag on for about 10 % of searches. The two weights add up to 100.
+  flags:
+    content: |
+      {
+        "flags": {
+          "svcdesk-2-1": {
+            "state": "ENABLED",
+            "variants": {"on": true, "off": false},
+            "defaultVariant": "off",
+            "targeting": {"fractional": [["on", 100], ["off", 0]]}
+          }
+        }
+      }

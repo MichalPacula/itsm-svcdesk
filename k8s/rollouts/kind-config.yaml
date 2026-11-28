@@ -1,0 +1,9 @@
+# ai-generated: 0% - the course's recipe, unchanged but for this comment
+# Stretch 3 (R-32), kind v0.33.0:  kind create cluster --config k8s/rollouts/kind-config.yaml
+# The node image is pinned and compared by the checker: Argo Rollouts v1.10.0 is tested on Kubernetes 1.32 to 1.35.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: itsm-lab6
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0

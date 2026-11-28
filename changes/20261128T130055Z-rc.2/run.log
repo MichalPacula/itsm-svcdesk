@@ -1,0 +1,57 @@
+13:00:56 candidate itsmlab.local/lab6-candidate:cd33c1520421, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+13:00:56 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.99 under 0.25s (max burn 10); min_requests 150; interval 2s; timeout 170s; steps 10 50 % for 45 20 s
+13:00:56 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+13:00:56 gate: 5xx share <= 0.1, share over 0.25s <= 0.1, at least 5 bad to fail, 150 searches to pass; arrivals over 10s >= 0.25 of expected
+13:00:56 action [read-only] read Caddy's weights: 100 0
+13:00:56 action [read-only] read the flag from flagd: on
+13:00:56 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreate 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreated 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Starting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Started 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Waiting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Healthy 
+13:00:57 svcdesk-canary runs itsmlab.local/lab6-candidate:cd33c1520421
+13:01:00 action [read-only] read from Prometheus whether it has scraped the new canary: yes
+13:01:00 action [read-only] read the le="0.25" bucket of the stable track from Prometheus
+13:01:00 action [read-only] read the candidate's counters before step 1: 0 searches
+13:01:00 weights now 90 10
+13:01:00 action [closed-loop] set weights 90/10 (step 1)
+13:01:04 action [read-only] read the candidate's SLIs at weight 10 (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:01:06 action [read-only] read the candidate's SLIs at weight 10 (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:01:09 action [read-only] read the candidate's SLIs at weight 10 (step 1): 10 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:11 action [read-only] read the candidate's SLIs at weight 10 (step 1): 10 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:13 action [read-only] read the candidate's SLIs at weight 10 (step 1): 30 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:15 action [read-only] read the candidate's SLIs at weight 10 (step 1): 30 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:17 action [read-only] read the candidate's SLIs at weight 10 (step 1): 30 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:19 action [read-only] read the candidate's SLIs at weight 10 (step 1): 50 searches, 1 5xx (2.0 %), 0 over 0.25s (0.0 %)
+13:01:21 action [read-only] read the candidate's SLIs at weight 10 (step 1): 50 searches, 1 5xx (2.0 %), 0 over 0.25s (0.0 %)
+13:01:24 action [read-only] read the candidate's SLIs at weight 10 (step 1): 70 searches, 1 5xx (1.4 %), 0 over 0.25s (0.0 %)
+13:01:26 action [read-only] read the candidate's SLIs at weight 10 (step 1): 70 searches, 1 5xx (1.4 %), 0 over 0.25s (0.0 %)
+13:01:28 action [read-only] read the candidate's SLIs at weight 10 (step 1): 90 searches, 1 5xx (1.1 %), 0 over 0.25s (0.0 %)
+13:01:30 action [read-only] read the candidate's SLIs at weight 10 (step 1): 90 searches, 1 5xx (1.1 %), 0 over 0.25s (0.0 %)
+13:01:33 action [read-only] read the candidate's SLIs at weight 10 (step 1): 90 searches, 1 5xx (1.1 %), 0 over 0.25s (0.0 %)
+13:01:35 action [read-only] read the candidate's SLIs at weight 10 (step 1): 110 searches, 1 5xx (0.9 %), 0 over 0.25s (0.0 %)
+13:01:37 action [read-only] read the candidate's SLIs at weight 10 (step 1): 110 searches, 1 5xx (0.9 %), 0 over 0.25s (0.0 %)
+13:01:39 action [read-only] read the candidate's SLIs at weight 10 (step 1): 130 searches, 1 5xx (0.8 %), 0 over 0.25s (0.0 %)
+13:01:41 action [read-only] read the candidate's SLIs at weight 10 (step 1): 130 searches, 1 5xx (0.8 %), 0 over 0.25s (0.0 %)
+13:01:44 action [read-only] read the candidate's SLIs at weight 10 (step 1): 150 searches, 1 5xx (0.7 %), 0 over 0.25s (0.0 %)
+13:01:46 action [read-only] read the candidate's SLIs at weight 10 (step 1): 150 searches, 1 5xx (0.7 %), 0 over 0.25s (0.0 %)
+13:01:46 step 1 at weight 10 passed with 150 searches, 0.7 % 5xx and 0.0 % over 0.25s
+13:01:46 action [read-only] read the candidate's counters before step 2: 170 searches
+13:01:46 weights now 50 50
+13:01:46 action [closed-loop] set weights 50/50 (step 2)
+13:01:50 action [read-only] read the candidate's SLIs at weight 50 (step 2): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:01:52 action [read-only] read the candidate's SLIs at weight 50 (step 2): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:01:54 action [read-only] read the candidate's SLIs at weight 50 (step 2): 61 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:57 action [read-only] read the candidate's SLIs at weight 50 (step 2): 61 searches, 0 5xx (0.0 %), 0 over 0.25s (0.0 %)
+13:01:59 action [read-only] read the candidate's SLIs at weight 50 (step 2): 161 searches, 1 5xx (0.6 %), 0 over 0.25s (0.0 %)
+13:02:01 action [read-only] read the candidate's SLIs at weight 50 (step 2): 161 searches, 1 5xx (0.6 %), 0 over 0.25s (0.0 %)
+13:02:03 action [read-only] read the candidate's SLIs at weight 50 (step 2): 261 searches, 1 5xx (0.4 %), 0 over 0.25s (0.0 %)
+13:02:05 action [read-only] read the candidate's SLIs at weight 50 (step 2): 261 searches, 1 5xx (0.4 %), 0 over 0.25s (0.0 %)
+13:02:07 action [read-only] read the candidate's SLIs at weight 50 (step 2): 261 searches, 1 5xx (0.4 %), 0 over 0.25s (0.0 %)
+13:02:07 step 2 at weight 50 passed with 261 searches, 0.4 % 5xx and 0.0 % over 0.25s
+13:02:08 weights now 0 100
+13:02:08 action [closed-loop] set weights 0/100 (promote)
+13:02:08 record: /tmp/itsmlab6-n3yx7qfe/run-2-rc.2/record/CHANGE.md
+13:02:08 outcome: promoted - every step passed; the last: step 2 at weight 50 passed with 261 searches, 0.4 % 5xx and 0.0 % over 0.25s (73 s)

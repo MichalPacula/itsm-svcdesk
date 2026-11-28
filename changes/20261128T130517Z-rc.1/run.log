@@ -1,0 +1,41 @@
+13:05:17 candidate itsmlab.local/lab6-candidate:80008520f2ef, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy flag
+13:05:17 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.99 under 0.25s (max burn 10); min_requests 150; interval 2s; timeout 170s; steps 10 50 % for 45 20 s
+13:05:17 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+13:05:17 flag run: flag steps 10 50 % for 45 20 s
+13:05:17 gate: 5xx share <= 0.1, share over 0.25s <= 0.1, at least 5 bad to fail, 150 searches to pass; arrivals over 10s >= 0.25 of expected
+13:05:17 action [read-only] read Caddy's weights: 100 0
+13:05:18 flag svcdesk-2-1 on for 0 % of searches
+13:05:18 action [closed-loop] set the flag svcdesk-2-1 off for every search (dark)
+13:05:19 action [read-only] read the flag from flagd: off
+13:05:19 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreate 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Recreated 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Starting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Started 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Waiting 
+ Container itsmlab6-042e5785-svcdesk-canary-1 Healthy 
+13:05:20 svcdesk-canary runs itsmlab.local/lab6-candidate:80008520f2ef
+13:05:23 action [read-only] read from Prometheus whether it has scraped the new canary: yes
+13:05:23 action [read-only] read the le="0.25" bucket of the stable track from Prometheus
+13:05:23 weights now 0 100
+13:05:23 action [closed-loop] set weights 0/100 (the candidate serves every request with the flag off)
+13:05:23 action [read-only] read the candidate's counters before step 1: 0 searches
+13:05:23 flag svcdesk-2-1 on for 10 % of searches
+13:05:23 action [closed-loop] set the flag svcdesk-2-1 on for 10 % of searches (step 1)
+13:05:27 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:05:30 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 0 searches, 0 5xx (no data), 0 over 0.25s (no data)
+13:05:31 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 21 searches, 1 5xx (4.8 %), 0 over 0.25s (0.0 %)
+13:05:34 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 21 searches, 1 5xx (4.8 %), 0 over 0.25s (0.0 %)
+13:05:36 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+13:05:38 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+13:05:40 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+13:05:42 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+13:05:44 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+13:05:47 action [read-only] read the candidate's SLIs with the flag at 10 % (step 1): 40 searches, 1 5xx (2.5 %), 0 over 0.25s (0.0 %)
+13:05:47 ROLL BACK: no data: 0 candidate searches in 10s where about 41 were expected with the flag at 10 % (step 1)
+13:05:47 flag svcdesk-2-1 on for 0 % of searches
+13:05:47 action [closed-loop] set the flag svcdesk-2-1 off for every search (roll back)
+13:05:47 weights now 100 0
+13:05:47 action [closed-loop] set weights 100/0 (roll back): no data: 0 candidate searches in 10s where about 41 were expected with the flag at 10 % (step 1)
+13:05:47 record: /tmp/itsmlab6-n3yx7qfe/run-5-rc.1/record/CHANGE.md
+13:05:47 outcome: rolled-back - no data: 0 candidate searches in 10s where about 41 were expected with the flag at 10 % (step 1) (30 s)
